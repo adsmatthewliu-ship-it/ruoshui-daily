@@ -23,11 +23,12 @@ a{color:#1a73e8;text-decoration:none} .meta{color:#888;font-size:13px}
 @media(max-width:760px){.wrap{flex-direction:column}.side{width:100%;position:static}}
 </style></head><body>
 <h1>📊 笔记数据复盘表</h1>
-<p class="meta">更新于 2026-12-07 10:13 ｜ <a href="index.html">← 返回今日洞察</a></p>
+<p class="meta">更新于 2026-12-07 15:59 ｜ <a href="index.html">← 返回今日洞察</a></p>
 <div class="wrap"><div class="main">
 <div class="card">
-<div class="bar"><label>按笔记筛选：<select id="noteSel" onchange="flt()">
-<option value="">全部笔记（7 条记录）</option><option value="n0">Google 承认 AI 抢流量，连发 3 个工具</option><option value="n1">黑五数据复盘：3个变化影响明年投放</option></select></label>
+<div class="bar"><label>查看：<select id="noteSel" onchange="flt()">
+<option value="__latest">当前状态（每篇最新）</option>
+<option value="">全部历史记录（7 条）</option><option value="n0">Google 承认 AI 抢流量，连发 3 个工具</option><option value="n1">黑五数据复盘：3个变化影响明年投放</option></select></label>
 <span class="meta">点击表头可排序 ｜ 互动率=(赞+藏+评)/阅读 ｜ 收藏率=藏/阅读</span></div>
 <table id="tbl"><thead><tr>
 <th onclick="srt(0)">时间</th><th onclick="srt(1)">笔记</th><th onclick="srt(2)">曝光</th>
@@ -101,8 +102,14 @@ a{color:#1a73e8;text-decoration:none} .meta{color:#888;font-size:13px}
 </aside></div>
 <script>
 function flt(){var v=document.getElementById('noteSel').value;
-document.querySelectorAll('#tbl tbody tr').forEach(function(r){
-r.style.display=(!v||r.dataset.note===v)?'':'none';});}
+var last={};
+var rs=[...document.querySelectorAll('#tbl tbody tr')];
+rs.forEach(function(r){last[r.dataset.note]=r;});
+rs.forEach(function(r){
+var show;
+if(v==='__latest'){show=(last[r.dataset.note]===r);}
+else{show=(!v||r.dataset.note===v);}
+r.style.display=show?'':'none';});}
 var asc={};
 function srt(c){asc[c]=!asc[c];var tb=document.querySelector('#tbl tbody');
 var rs=[...tb.rows];rs.sort(function(a,b){
