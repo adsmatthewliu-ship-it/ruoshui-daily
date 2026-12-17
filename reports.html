@@ -27,6 +27,19 @@ border-radius:6px;cursor:pointer;font-size:14px}
 .pager button:hover:not(:disabled){background:#0f3057;color:#fff}
 .pager button:disabled{opacity:.35;cursor:default}
 .pager .num.on{background:#0f3057;color:#fff}
+/* 自定义下拉：搜索 + 10行滚动 */
+.dd{position:relative;min-width:300px}
+.dd>input{width:100%;padding:7px 12px;font-size:15px;border:1px solid #ccc;
+border-radius:6px;box-sizing:border-box}
+.ddlist{display:none;position:absolute;top:110%;left:0;right:0;max-height:410px;
+overflow-y:auto;background:#fff;border:1px solid #ddd;border-radius:8px;
+box-shadow:0 4px 16px rgba(0,0,0,.14);z-index:50}
+.ddlist.on{display:block}
+.ddlist div{padding:8px 14px;cursor:pointer;font-size:14px;white-space:nowrap;
+overflow:hidden;text-overflow:ellipsis}
+.ddlist div:hover{background:#eef4ff}
+.ddlist div.fix{font-weight:bold;color:#0f3057;border-bottom:1px solid #eee}
+.ddlist div.na{color:#999;cursor:default}
 @media(max-width:760px){.wrap{flex-direction:column}.side{width:100%;position:static}}
 </style></head><body>
 <h1>📈 复盘归档</h1><p class="meta"><a href="metrics.html">← 返回数据复盘表</a></p>
