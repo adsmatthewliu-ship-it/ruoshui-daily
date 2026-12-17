@@ -12,30 +12,37 @@ border-radius:10px;padding:8px 18px;position:sticky;top:16px}
 .side li{margin:10px 0;font-size:14px}
 .bar{margin:14px 0;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 select{padding:6px 10px;font-size:15px;border:1px solid #ccc;border-radius:6px}
-table{border-collapse:collapse;width:100%;background:#fff;font-size:14px}
-th,td{border:1px solid #e5e5e5;padding:8px 10px;text-align:right;white-space:nowrap}
-th{background:#0f3057;color:#fff;cursor:pointer;user-select:none}
+.tblwrap{max-height:648px;overflow-y:auto;border:1px solid #e5e5e5;border-radius:8px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid #eee;padding:8px 10px;text-align:right;white-space:nowrap}
+th{background:#0f3057;color:#fff;cursor:pointer;user-select:none;position:sticky;top:0;z-index:2}
 th:hover{background:#16406e} td.t,td.na{text-align:left;white-space:normal}
 td.na{color:#999;font-size:12px} tr:nth-child(even){background:#f6f8fa}
 a{color:#1a73e8;text-decoration:none} .meta{color:#888;font-size:13px}
 .card{background:#fff;border:1px solid #eee;border-radius:10px;padding:8px 22px;margin:18px 0}
 .card h3{color:#0f3057;border-left:4px solid #0f3057;padding-left:8px}
+.pager{display:flex;gap:8px;align-items:center;justify-content:center;margin:16px 0;flex-wrap:wrap}
+.pager button{padding:6px 14px;border:1px solid #0f3057;background:#fff;color:#0f3057;
+border-radius:6px;cursor:pointer;font-size:14px}
+.pager button:hover:not(:disabled){background:#0f3057;color:#fff}
+.pager button:disabled{opacity:.35;cursor:default}
+.pager .num.on{background:#0f3057;color:#fff}
 @media(max-width:760px){.wrap{flex-direction:column}.side{width:100%;position:static}}
 </style></head><body>
 <h1>📊 笔记数据复盘表</h1>
-<p class="meta">更新于 2026-12-17 19:15 ｜ <a href="index.html">← 返回今日洞察</a></p>
+<p class="meta">更新于 2026-12-17 19:37 ｜ <a href="index.html">← 返回今日洞察</a> ｜ <a href="metrics_v1_backup.html">旧版样式</a></p>
 <div class="wrap"><div class="main">
 <div class="card">
 <div class="bar"><label>查看：<select id="noteSel" onchange="flt()">
 <option value="__latest">当前状态（每篇最新）</option>
 <option value="">全部历史记录（17 条）</option><option value="n0">2027 计划先等等：让官方 AI 复盘你的 2026</option><option value="n1">Google 承认 AI 抢流量，连发 3 个工具</option><option value="n2">Meta 宕机背后：AI 豪赌进入算账期</option><option value="n3">TikTok Shop 四天卖出 10 亿美元</option><option value="n4">TikTok Shop 美区黑五增长 84%</option><option value="n5">TikTok 评论区，变成新的流量入口</option><option value="n6">黑五数据复盘：3个变化影响明年投放</option></select></label>
-<span class="meta">点击表头可排序 ｜ 互动率=(赞+藏+评)/阅读 ｜ 收藏率=藏/阅读</span></div>
-<table id="tbl"><thead><tr>
+<span class="meta">点击表头排序 ｜ 视口 15 行，超出表内滚动 ｜ 每页 30 条</span></div>
+<div class="tblwrap"><table id="tbl"><thead><tr>
 <th onclick="srt(0)">时间</th><th onclick="srt(1)">笔记</th><th onclick="srt(2)">曝光</th>
 <th onclick="srt(3)">阅读</th><th onclick="srt(4)">赞</th><th onclick="srt(5)">藏</th>
 <th onclick="srt(6)">评</th><th onclick="srt(7)">涨粉</th><th onclick="srt(8)">互动率</th>
-<th onclick="srt(9)">收藏率</th><th>备注</th></tr></thead>
-<tbody><tr data-note='n6'><td>2026-12-03 09:00</td><td class='t'>黑五数据复盘：3个变化影响明年投放</td><td data-v='700.0'>700</td><td data-v='90.0'>90</td><td data-v='8.0'>8</td><td data-v='5.0'>5</td><td data-v='1.0'>1</td><td data-v='0.0'>0</td><td data-v='15.6'>15.6%</td><td data-v='5.6'>5.6%</td><td class='na'>发布后14h·封面点击率11.6%·人均观看23s</td></tr><tr data-note='n6'><td>2026-12-03 15:21</td><td class='t'>黑五数据复盘：3个变化影响明年投放</td><td data-v='700.0'>700</td><td data-v='98.0'>98</td><td data-v='8.0'>8</td><td data-v='5.0'>5</td><td data-v='3.0'>3</td><td data-v='0.0'>0</td><td data-v='16.3'>16.3%</td><td data-v='5.1'>5.1%</td><td class='na'>发布后20h·CTR11.6%·互动率16.3%·收藏率5.1%</td></tr><tr data-note='n1'><td>2026-12-04</td><td class='t'>Google 承认 AI 抢流量，连发 3 个工</td><td class='na'>-</td><td data-v='84.0'>84</td><td data-v='2.0'>2</td><td data-v='6.0'>6</td><td data-v='1.0'>1</td><td class='na'>-</td><td data-v='10.7'>10.7%</td><td data-v='7.1'>7.1%</td><td class='na'>发布后约15h·分享1·收藏率7.1%·曝光/点击率后台未刷新</td></tr><tr data-note='n1'><td>2026-12-04 09:40</td><td class='t'>Google 承认 AI 抢流量，连发 3 个工</td><td data-v='612.0'>612</td><td data-v='217.0'>217</td><td data-v='7.0'>7</td><td data-v='14.0'>14</td><td data-v='1.0'>1</td><td data-v='1.0'>1</td><td data-v='10.1'>10.1%</td><td data-v='6.5'>6.5%</td><td class='na'>发布后14h·CTR15.7%·收藏率6.5%·互动率10.6%·涨粉破零·人均</td></tr><tr data-note='n6'><td>2026-12-04 09:50</td><td class='t'>黑五数据复盘：3个变化影响明年投放</td><td data-v='1012.0'>1012</td><td data-v='111.0'>111</td><td data-v='8.0'>8</td><td data-v='5.0'>5</td><td data-v='3.0'>3</td><td data-v='0.0'>0</td><td data-v='14.4'>14.4%</td><td data-v='4.5'>4.5%</td><td class='na'>发布后39h·曝光二次推流700→1012·CTR11.1%·分享破零</td></tr><tr data-note='n1'><td>2026-12-07 08:50</td><td class='t'>Google 承认 AI 抢流量，连发 3 个工</td><td data-v='2483.0'>2483</td><td data-v='337.0'>337</td><td data-v='13.0'>13</td><td data-v='20.0'>20</td><td data-v='1.0'>1</td><td data-v='3.0'>3</td><td data-v='10.1'>10.1%</td><td data-v='5.9'>5.9%</td><td class='na'>87h·CTR15.5%·收藏率5.9%·涨粉3·分享3·人均30s</td></tr><tr data-note='n6'><td>2026-12-07 08:50</td><td class='t'>黑五数据复盘：3个变化影响明年投放</td><td data-v='1109.0'>1109</td><td data-v='118.0'>118</td><td data-v='9.0'>9</td><td data-v='5.0'>5</td><td data-v='3.0'>3</td><td data-v='0.0'>0</td><td data-v='14.4'>14.4%</td><td data-v='4.2'>4.2%</td><td class='na'>110h·CTR11.0%·收藏率4.2%·人均49s(深度阅读)</td></tr><tr data-note='n3'><td>2026-12-09 08:40</td><td class='t'>TikTok Shop 四天卖出 10 亿美元</td><td data-v='1178.0'>1178</td><td data-v='113.0'>113</td><td data-v='2.0'>2</td><td data-v='1.0'>1</td><td data-v='1.0'>1</td><td data-v='1.0'>1</td><td data-v='3.5'>3.5%</td><td data-v='0.9'>0.9%</td><td class='na'>38h·CTR11.2%·人均仅12s·收藏率0.9%(快讯失败案例)</td></tr><tr data-note='n5'><td>2026-12-10 09:00</td><td class='t'>TikTok 评论区，变成新的流量入口</td><td data-v='204.0'>204</td><td data-v='20.0'>20</td><td data-v='1.0'>1</td><td data-v='0.0'>0</td><td data-v='1.0'>1</td><td data-v='0.0'>0</td><td data-v='10.0'>10.0%</td><td data-v='0.0'>0.0%</td><td class='na'>14h·CTR11.8%·人均6s·曝光异常低(平时1/3)</td></tr><tr data-note='n3'><td>2026-12-10 09:00</td><td class='t'>TikTok Shop 四天卖出 10 亿美元</td><td data-v='1236.0'>1236</td><td data-v='117.0'>117</td><td data-v='2.0'>2</td><td data-v='1.0'>1</td><td data-v='1.0'>1</td><td data-v='1.0'>1</td><td data-v='3.4'>3.4%</td><td data-v='0.9'>0.9%</td><td class='na'>63h·CTR11.0%·人均11s</td></tr><tr data-note='n1'><td>2026-12-10 09:00</td><td class='t'>Google 承认 AI 抢流量，连发 3 个工</td><td data-v='2647.0'>2647</td><td data-v='350.0'>350</td><td data-v='13.0'>13</td><td data-v='20.0'>20</td><td data-v='1.0'>1</td><td data-v='3.0'>3</td><td data-v='9.7'>9.7%</td><td data-v='5.7'>5.7%</td><td class='na'>7d·CTR15.2%·人均38s·收藏20</td></tr><tr data-note='n6'><td>2026-12-10 09:00</td><td class='t'>黑五数据复盘：3个变化影响明年投放</td><td data-v='1167.0'>1167</td><td data-v='119.0'>119</td><td data-v='9.0'>9</td><td data-v='5.0'>5</td><td data-v='3.0'>3</td><td data-v='0.0'>0</td><td data-v='14.3'>14.3%</td><td data-v='4.2'>4.2%</td><td class='na'>7.6d·CTR10.6%·人均26s</td></tr><tr data-note='n2'><td>2026-12-17 19:20</td><td class='t'>Meta 宕机背后：AI 豪赌进入算账期</td><td data-v='556.0'>556</td><td data-v='86.0'>86</td><td data-v='2.0'>2</td><td data-v='3.0'>3</td><td data-v='0.0'>0</td><td data-v='1.0'>1</td><td data-v='5.8'>5.8%</td><td data-v='3.5'>3.5%</td><td class='na'>71h·CTR17.1%(史上最高)·收藏率3.5%达标·人均18s</td></tr><tr data-note='n0'><td>2026-12-17 19:20</td><td class='t'>2027 计划先等等：让官方 AI 复盘你的 2</td><td data-v='205.0'>205</td><td data-v='8.0'>8</td><td data-v='1.0'>1</td><td data-v='0.0'>0</td><td data-v='1.0'>1</td><td data-v='0.0'>0</td><td data-v='25.0'>25.0%</td><td data-v='0.0'>0.0%</td><td class='na'>6d·CTR5.9%(人群模糊标题的反面教材)</td></tr><tr data-note='n5'><td>2026-12-17 19:20</td><td class='t'>TikTok 评论区，变成新的流量入口</td><td data-v='259.0'>259</td><td data-v='22.0'>22</td><td data-v='1.0'>1</td><td data-v='0.0'>0</td><td data-v='1.0'>1</td><td data-v='0.0'>0</td><td data-v='9.1'>9.1%</td><td data-v='0.0'>0.0%</td><td class='na'>8d·CTR10%·人均5s·已死</td></tr><tr data-note='n4'><td>2026-12-17 19:20</td><td class='t'>TikTok Shop 美区黑五增长 84%</td><td data-v='1420.0'>1420</td><td data-v='160.0'>160</td><td data-v='2.0'>2</td><td data-v='1.0'>1</td><td data-v='1.0'>1</td><td data-v='2.0'>2</td><td data-v='2.5'>2.5%</td><td data-v='0.6'>0.6%</td><td class='na'>10d·CTR12%·人均11s·修订版仍弱</td></tr><tr data-note='n1'><td>2026-12-17 19:20</td><td class='t'>Google 承认 AI 抢流量，连发 3 个工</td><td data-v='2745.0'>2745</td><td data-v='359.0'>359</td><td data-v='14.0'>14</td><td data-v='20.0'>20</td><td data-v='1.0'>1</td><td data-v='3.0'>3</td><td data-v='9.7'>9.7%</td><td data-v='5.6'>5.6%</td><td class='na'>14d·CTR14.9%·人均43s·冠军持续长跑</td></tr></tbody></table></div>
+<th onclick="srt(9)">收藏率</th><th>备注</th></tr></thead><tbody></tbody></table></div>
+<div class="pager"><span id="pgbtns"></span><span class="meta" id="pginfo"></span></div></div>
 <div class='card'><h2>📈 复盘结论 · 最新（12月9日）</h2><h3>一、三篇终盘对比</h3>
 <h3>二、我错在哪：快讯不是一个物种</h3>
 <p>12/07 我看到 AI 工具篇赢了，就归纳出&quot;快讯=涨粉引擎&quot;。</p>
@@ -69,22 +76,43 @@ a{color:#1a73e8;text-decoration:none} .meta{color:#888;font-size:13px}
 <h3>🌱 感悟归档</h3><ul><li><a href="growth.html#20261214">12月14日</a></li><li><a href="growth.html#20261209">12月9日</a></li><li><a href="growth.html#20261207">12月7日</a></li></ul>
 </aside></div>
 <script>
-function flt(){var v=document.getElementById('noteSel').value;
-var last={};
-var rs=[...document.querySelectorAll('#tbl tbody tr')];
-rs.forEach(function(r){last[r.dataset.note]=r;});
-rs.forEach(function(r){
-var show;
-if(v==='__latest'){show=(last[r.dataset.note]===r);}
-else{show=(!v||r.dataset.note===v);}
-r.style.display=show?'':'none';});}
-var asc={};
-function srt(c){asc[c]=!asc[c];var tb=document.querySelector('#tbl tbody');
-var rs=[...tb.rows];rs.sort(function(a,b){
-var x=a.cells[c].dataset.v??a.cells[c].innerText,y=b.cells[c].dataset.v??b.cells[c].innerText;
+var DATA = [{"date": "2026-12-03 09:00", "title": "黑五数据复盘：3个变化影响明年投放", "note": "黑五数据复盘：3个变化影响明年投放", "imp": 700, "view": 90, "like": 8, "fav": 5, "cmt": 1, "fans": 0, "eng": "15.6%", "favr": "5.6%", "memo": "发布后14h·封面点击率11.6%·人均观看23s", "nid": "n6"}, {"date": "2026-12-03 15:21", "title": "黑五数据复盘：3个变化影响明年投放", "note": "黑五数据复盘：3个变化影响明年投放", "imp": 700, "view": 98, "like": 8, "fav": 5, "cmt": 3, "fans": 0, "eng": "16.3%", "favr": "5.1%", "memo": "发布后20h·CTR11.6%·互动率16.3%·收藏率5.1%", "nid": "n6"}, {"date": "2026-12-04", "title": "Google 承认 AI 抢流量，连发 3 个工", "note": "Google 承认 AI 抢流量，连发 3 个工具", "imp": null, "view": 84, "like": 2, "fav": 6, "cmt": 1, "fans": null, "eng": "10.7%", "favr": "7.1%", "memo": "发布后约15h·分享1·收藏率7.1%·曝光/点击率后台未刷新", "nid": "n1"}, {"date": "2026-12-04 09:40", "title": "Google 承认 AI 抢流量，连发 3 个工", "note": "Google 承认 AI 抢流量，连发 3 个工具", "imp": 612, "view": 217, "like": 7, "fav": 14, "cmt": 1, "fans": 1, "eng": "10.1%", "favr": "6.5%", "memo": "发布后14h·CTR15.7%·收藏率6.5%·互动率10.6%·涨粉破零·人均28s", "nid": "n1"}, {"date": "2026-12-04 09:50", "title": "黑五数据复盘：3个变化影响明年投放", "note": "黑五数据复盘：3个变化影响明年投放", "imp": 1012, "view": 111, "like": 8, "fav": 5, "cmt": 3, "fans": 0, "eng": "14.4%", "favr": "4.5%", "memo": "发布后39h·曝光二次推流700→1012·CTR11.1%·分享破零", "nid": "n6"}, {"date": "2026-12-07 08:50", "title": "Google 承认 AI 抢流量，连发 3 个工", "note": "Google 承认 AI 抢流量，连发 3 个工具", "imp": 2483, "view": 337, "like": 13, "fav": 20, "cmt": 1, "fans": 3, "eng": "10.1%", "favr": "5.9%", "memo": "87h·CTR15.5%·收藏率5.9%·涨粉3·分享3·人均30s", "nid": "n1"}, {"date": "2026-12-07 08:50", "title": "黑五数据复盘：3个变化影响明年投放", "note": "黑五数据复盘：3个变化影响明年投放", "imp": 1109, "view": 118, "like": 9, "fav": 5, "cmt": 3, "fans": 0, "eng": "14.4%", "favr": "4.2%", "memo": "110h·CTR11.0%·收藏率4.2%·人均49s(深度阅读)", "nid": "n6"}, {"date": "2026-12-09 08:40", "title": "TikTok Shop 四天卖出 10 亿美元", "note": "TikTok Shop 四天卖出 10 亿美元", "imp": 1178, "view": 113, "like": 2, "fav": 1, "cmt": 1, "fans": 1, "eng": "3.5%", "favr": "0.9%", "memo": "38h·CTR11.2%·人均仅12s·收藏率0.9%(快讯失败案例)", "nid": "n3"}, {"date": "2026-12-10 09:00", "title": "TikTok 评论区，变成新的流量入口", "note": "TikTok 评论区，变成新的流量入口", "imp": 204, "view": 20, "like": 1, "fav": 0, "cmt": 1, "fans": 0, "eng": "10.0%", "favr": "0.0%", "memo": "14h·CTR11.8%·人均6s·曝光异常低(平时1/3)", "nid": "n5"}, {"date": "2026-12-10 09:00", "title": "TikTok Shop 四天卖出 10 亿美元", "note": "TikTok Shop 四天卖出 10 亿美元", "imp": 1236, "view": 117, "like": 2, "fav": 1, "cmt": 1, "fans": 1, "eng": "3.4%", "favr": "0.9%", "memo": "63h·CTR11.0%·人均11s", "nid": "n3"}, {"date": "2026-12-10 09:00", "title": "Google 承认 AI 抢流量，连发 3 个工", "note": "Google 承认 AI 抢流量，连发 3 个工具", "imp": 2647, "view": 350, "like": 13, "fav": 20, "cmt": 1, "fans": 3, "eng": "9.7%", "favr": "5.7%", "memo": "7d·CTR15.2%·人均38s·收藏20", "nid": "n1"}, {"date": "2026-12-10 09:00", "title": "黑五数据复盘：3个变化影响明年投放", "note": "黑五数据复盘：3个变化影响明年投放", "imp": 1167, "view": 119, "like": 9, "fav": 5, "cmt": 3, "fans": 0, "eng": "14.3%", "favr": "4.2%", "memo": "7.6d·CTR10.6%·人均26s", "nid": "n6"}, {"date": "2026-12-17 19:20", "title": "Meta 宕机背后：AI 豪赌进入算账期", "note": "Meta 宕机背后：AI 豪赌进入算账期", "imp": 556, "view": 86, "like": 2, "fav": 3, "cmt": 0, "fans": 1, "eng": "5.8%", "favr": "3.5%", "memo": "71h·CTR17.1%(史上最高)·收藏率3.5%达标·人均18s", "nid": "n2"}, {"date": "2026-12-17 19:20", "title": "2027 计划先等等：让官方 AI 复盘你的 2", "note": "2027 计划先等等：让官方 AI 复盘你的 2026", "imp": 205, "view": 8, "like": 1, "fav": 0, "cmt": 1, "fans": 0, "eng": "25.0%", "favr": "0.0%", "memo": "6d·CTR5.9%(人群模糊标题的反面教材)", "nid": "n0"}, {"date": "2026-12-17 19:20", "title": "TikTok 评论区，变成新的流量入口", "note": "TikTok 评论区，变成新的流量入口", "imp": 259, "view": 22, "like": 1, "fav": 0, "cmt": 1, "fans": 0, "eng": "9.1%", "favr": "0.0%", "memo": "8d·CTR10%·人均5s·已死", "nid": "n5"}, {"date": "2026-12-17 19:20", "title": "TikTok Shop 美区黑五增长 84%", "note": "TikTok Shop 美区黑五增长 84%", "imp": 1420, "view": 160, "like": 2, "fav": 1, "cmt": 1, "fans": 2, "eng": "2.5%", "favr": "0.6%", "memo": "10d·CTR12%·人均11s·修订版仍弱", "nid": "n4"}, {"date": "2026-12-17 19:20", "title": "Google 承认 AI 抢流量，连发 3 个工", "note": "Google 承认 AI 抢流量，连发 3 个工具", "imp": 2745, "view": 359, "like": 14, "fav": 20, "cmt": 1, "fans": 3, "eng": "9.7%", "favr": "5.6%", "memo": "14d·CTR14.9%·人均43s·冠军持续长跑", "nid": "n1"}], PAGE = 30, cur = 1, sortC = -1, sortAsc = true, noteF = "__latest";
+var COLS = ["date","title","imp","view","like","fav","cmt","fans","eng","favr"];
+function lastPerNote(){var m={};DATA.forEach(function(r,i){m[r.nid]=i;});return m;}
+function view(){var last = lastPerNote();
+var rows = DATA.map(function(r,i){return {r:r,i:i};}).filter(function(x){
+if(noteF==="__latest") return last[x.r.nid]===x.i;
+if(noteF==="") return true;
+return x.r.nid===noteF;});
+if(sortC>=0){rows.sort(function(a,b){var x=a.r[COLS[sortC]],y=b.r[COLS[sortC]];
 var nx=parseFloat(x),ny=parseFloat(y);
-if(!isNaN(nx)&&!isNaN(ny))return asc[c]?nx-ny:ny-nx;
-return asc[c]?String(x).localeCompare(String(y),'zh'):String(y).localeCompare(String(x),'zh');});
-rs.forEach(function(r){tb.appendChild(r);});}
+if(!isNaN(nx)&&!isNaN(ny)) return sortAsc?nx-ny:ny-nx;
+x=(x==null?"":String(x)); y=(y==null?"":String(y));
+return sortAsc?x.localeCompare(y,'zh'):y.localeCompare(x,'zh');});}
+return rows;}
+function cell(v){return v==null?"<td class='na'>-</td>":"<td data-v='"+v+"'>"+v+"</td>";}
+function draw(){var rows=view();
+var pages=Math.max(1,Math.ceil(rows.length/PAGE));
+if(cur>pages)cur=pages;
+var html="",start=(cur-1)*PAGE;
+rows.slice(start,start+PAGE).forEach(function(x){var r=x.r;
+html+="<tr><td>"+r.date+"</td><td class='t'>"+r.title+"</td>"
++cell(r.imp)+cell(r.view)+cell(r.like)+cell(r.fav)+cell(r.cmt)+cell(r.fans)
++cell(r.eng)+cell(r.favr)+"<td class='na'>"+(r.memo||"")+"</td></tr>";});
+if(!html)html="<tr><td colspan='11' class='na' style='text-align:center;padding:30px'>暂无数据</td></tr>";
+document.querySelector('#tbl tbody').innerHTML=html;
+var btns="<button onclick='go("+(cur-1)+")' "+(cur<=1?"disabled":"")+">‹ 上一页</button>";
+var win=2,s=Math.max(1,cur-win),e=Math.min(pages,cur+win);
+if(s>1){btns+="<button class='num' onclick='go(1)'>1</button>";if(s>2)btns+="<span class='meta'>…</span>";}
+for(var p=s;p<=e;p++)btns+="<button class='num "+(p===cur?"on":"")+"' onclick='go("+p+")'>"+p+"</button>";
+if(e<pages){if(e<pages-1)btns+="<span class='meta'>…</span>";
+btns+="<button class='num' onclick='go("+pages+")'>"+pages+"</button>";}
+btns+="<button onclick='go("+(cur+1)+")' "+(cur>=pages?"disabled":"")+">下一页 ›</button>";
+document.getElementById('pgbtns').innerHTML=btns;
+document.getElementById('pginfo').innerHTML="共 "+rows.length+" 条 · 第 "+cur+"/"+pages+" 页";}
+function go(p){cur=p;draw();}
+function flt(){noteF=document.getElementById('noteSel').value;cur=1;draw();}
+function srt(c){sortAsc=(sortC===c)?!sortAsc:true;sortC=c;draw();}
+draw();
 </script>
 </body></html>
