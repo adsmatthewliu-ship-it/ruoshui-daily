@@ -43,7 +43,7 @@ overflow:hidden;text-overflow:ellipsis}
 @media(max-width:760px){.wrap{flex-direction:column}.side{width:100%;position:static}}
 </style></head><body>
 <h1>📊 笔记数据复盘表</h1>
-<p class="meta">更新于 2026-12-17 19:47 ｜ <a href="index.html">← 返回今日洞察</a> ｜ <a href="metrics_v1_backup.html">旧版样式</a></p>
+<p class="meta">更新于 2026-12-17 19:55 ｜ <a href="index.html">← 返回今日洞察</a> ｜ <a href="metrics_v1_backup.html">旧版样式</a></p>
 <div class="wrap"><div class="main">
 <div class="card">
 <div class="bar"><label>查看：</label>
@@ -128,12 +128,12 @@ document.getElementById('pginfo').innerHTML="共 "+rows.length+" 条 · 第 "+cu
 function go(p){cur=p;draw();}
 /* 自定义下拉：搜索 + 滚动 */
 function ddRender(){var q=(document.getElementById('ddSearch').value||"").toLowerCase();
-var h="<div class='fix' onclick='ddPick("__latest",this)'>当前状态（每篇最新）</div>"
-+"<div class='fix' onclick='ddPick("",this)'>全部历史记录（"+DATA.length+" 条）</div>";
+var h='<div class="fix" onclick="ddPick('__latest',this)">当前状态（每篇最新）</div>'
++'<div class="fix" onclick="ddPick('',this)">全部历史记录（'+DATA.length+' 条）</div>';
 var hit=0;
 NOTES.forEach(function(n){if(n.label.toLowerCase().indexOf(q)>=0){
-h+="<div onclick='ddPick(""+n.id+"",this)'>"+n.label+"</div>";hit++;}});
-if(!hit)h+="<div class='na'>无匹配笔记</div>";
+h+='<div onclick="ddPick(''+n.id+'',this)">'+n.label+'</div>';hit++;}});
+if(!hit)h+='<div class="na">无匹配笔记</div>';
 document.getElementById('ddList').innerHTML=h;}
 function ddOpen(){ddRender();document.getElementById('ddList').classList.add('on');}
 function ddFilter(){ddRender();document.getElementById('ddList').classList.add('on');}
@@ -142,6 +142,7 @@ document.getElementById('ddSearch').value=el?el.textContent:"";
 document.getElementById('ddList').classList.remove('on');draw();}
 document.addEventListener('click',function(e){
 if(!e.target.closest('.dd'))document.getElementById('ddList').classList.remove('on');});
+document.getElementById('ddSearch').value="当前状态（每篇最新）";
 function srt(c){sortAsc=(sortC===c)?!sortAsc:true;sortC=c;draw();}
 draw();
 </script>
